@@ -1,18 +1,18 @@
 {
   "$schema": "playground 頁面 WASM 引擎資產清單（進 git 的唯一信任來源）",
-  "version": "0.1.0-beta.12",
+  "version": "0.1.0-beta.13",
   "release_url_template": "https://github.com/quire-office/quire/releases/download/v{version}/{file}",
   "local_fallback_dir": "/home/jerry/projects/quire/shells/web/pkg/",
   "target_dir": "public/playground/",
   "assets": [
     {
       "file": "quire_web_bg.wasm",
-      "sha256": "db17bdb3b2b0896e4edf34d3a4649e0d7d36e08ed547db8d217d6fd8af08b1a7",
-      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物（raw 2,436,168 bytes，經本站 gzip 傳輸量於發版驗證實測）。v0.1.0-beta.12：編輯 API 四片全落地（K29a 文字段落結構／K29b 字元格式與段落樣式／K29c 表格十六變體＋圖片媒體／K29d 節屬性、頁首頁尾、註腳尾註，共 30 個 Mutation 變體＋Undo/Redo）＋ODF 縮排消費與正文表格模型。"
+      "sha256": "796c61382fcd2831213174dff32a3b40930fc994d4c54ee683cfbe8a5d42ab88",
+      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物（raw 2,516,257 bytes，gzip 實測 1,256,477 bytes＝約 1.20 MB）。v0.1.0-beta.13：編輯 API 32 個 Mutation 變體（文字段落結構／字元格式與段落樣式／表格與圖片媒體／節屬性、頁首頁尾、註腳尾註）＋Undo/Redo；本版新增細帶尺表格跑版與 caret 死區雙根修、表格格內 caret（點格內落游標＋打字定位）、底線六形態、多表文件表格索引與游標反查綁定。"
     },
     {
       "file": "quire_web.js",
-      "sha256": "f1be04c681a25ade5f1226bd22579406a95cbea87ab69d6df3da02a1bee29cfb",
+      "sha256": "bd85b9fd73c81018259bac49e5ffcaba11a14fbdb746779d93655c76486b82ce",
       "note": "對應的 wasm-bindgen 膠水層（ESM）"
     }
   ]
