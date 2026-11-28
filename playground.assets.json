@@ -1,18 +1,18 @@
 {
   "$schema": "playground 頁面 WASM 引擎資產清單（進 git 的唯一信任來源）",
-  "version": "0.1.0-beta.13",
+  "version": "0.1.0-beta.17",
   "release_url_template": "https://github.com/quire-office/quire/releases/download/v{version}/{file}",
   "local_fallback_dir": "/home/jerry/projects/quire/shells/web/pkg/",
   "target_dir": "public/playground/",
   "assets": [
     {
       "file": "quire_web_bg.wasm",
-      "sha256": "796c61382fcd2831213174dff32a3b40930fc994d4c54ee683cfbe8a5d42ab88",
-      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物（raw 2,516,257 bytes，gzip 實測 1,256,477 bytes＝約 1.20 MB）。v0.1.0-beta.13：編輯 API 32 個 Mutation 變體（文字段落結構／字元格式與段落樣式／表格與圖片媒體／節屬性、頁首頁尾、註腳尾註）＋Undo/Redo；本版新增細帶尺表格跑版與 caret 死區雙根修、表格格內 caret（點格內落游標＋打字定位）、底線六形態、多表文件表格索引與游標反查綁定。"
+      "sha256": "9f3b10cfa8f1f85b4266d135228b0a92d77a04eadb61d80029a866dee71a08c9",
+      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物。v0.1.0-beta.17：R1-a 多步 redo 修復（重放路徑與新操作分流）、R1-c 誠實存檔四出口（checked／report／純觀察／能力清單）、HOTFIX wasm32 時鐘 cfg 隔離＋防再犯掃描、R1-b rebuild_derived 免 ZIP 止血；raw 3,168,298 bytes（digest 取自引擎倉 GitHub release 資產，與編輯器外殼倉 engine.assets.json 同值）。"
     },
     {
       "file": "quire_web.js",
-      "sha256": "bd85b9fd73c81018259bac49e5ffcaba11a14fbdb746779d93655c76486b82ce",
+      "sha256": "a76e05d82d4a4a565b550db634616b79db3c54a3d19ae2535752c27f1117c048",
       "note": "對應的 wasm-bindgen 膠水層（ESM）"
     }
   ]

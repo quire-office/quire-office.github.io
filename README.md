@@ -57,9 +57,10 @@ renders fully offline.
   variant `#E4574A` there (contrast), the logo fold keeps exact `#C43120`.
 - Headings in Source Serif 4 (self-hosted), mono labels in IBM Plex Mono (self-hosted).
 - No emoji, no AI-style illustration — geometry and typography only.
-- Copy discipline: the engine repository is private until launch — never link
-  `github.com/quire-office/quire`; positioning is "Private preview — opens when the
-  foundations hold" (no ship-today claims).
+- Copy discipline: the engine repository is public since 2026-11-01 — `github.com/quire-office/quire`
+  may be linked (the `check:local` gate allows commit/release links and nothing else off-site);
+  positioning states what actually runs today (engine + playground + published editor shell),
+  and anything Planned says Planned.
 
 ## Publishing
 
