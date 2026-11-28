@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check:local": "node scripts/check-local-assets.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "check": "npm run check:local && npm run check:i18n"
+    "check:claims": "node scripts/check-claims.mjs",
+    "check": "npm run check:local && npm run check:i18n && npm run check:claims"
   },
   "license": "Apache-2.0",
   "dependencies": {
