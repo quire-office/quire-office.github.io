@@ -3,22 +3,19 @@ import Base from '../layouts/Base.astro';
 import '../styles/playground-paper.css';
 import { t, stringsFor } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
-// 引擎版本唯一信任來源＝playground.assets.json（fetch:wasm 依它拉 release 資產＋驗 sha256）。
-// 建置期烘焙進頁面，避免執行期再拉清單檔。
 import assets from '../../playground.assets.json';
 const engineVersion = `v${assets.version}`;
 
-// 版本連結：字典以 {ver} 佔位，連結在此合成，不把 URL 寫進翻譯檔。
 const verLink = `<a class="engine-ver" href="https://github.com/quire-office/quire/releases/tag/${engineVersion}">${engineVersion}</a>`;
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-// 靜態驅動腳本（public/playground/*.js 不经 i18n 建置）需要的文案一律由本節點
-// 以 data-strings 一次帶入：字串的單一來源仍是 i18n 字典，腳本端只留英文退回值。
 const jsStrings: Record<string, string> = {
   ...stringsFor(lang, 'pg.js.'),
   errFilePrefix: t(lang, 'pg.errFilePrefix'),
   pageOf: t(lang, 'pg.pageOf'),
   metaParas: t(lang, 'pg.metaParas'),
+  sampleLoading: t(lang, 'pg.samples.loading'),
+  sampleErr: t(lang, 'pg.samples.err'),
   missingChip: lang === 'en'
     ? 'Missing assets · engine not ready'
     : '缺資產 · 引擎未就緒',
@@ -35,40 +32,52 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
   lang={lang}
 >
   <div id="pg-i18n" hidden data-strings={JSON.stringify(jsStrings)}></div>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow"><span class="tick">●</span> WASM Playground — Read-only Beta · Engine <a class="engine-ver" href={`https://github.com/quire-office/quire/releases/tag/${engineVersion}`}>{engineVersion}</a></p>
-      <h1 set:html={t(lang, 'pg.h1a')} />
-      <p class="sub" set:html={t(lang, 'pg.sub')} />
-      <p class="budget-callout">
+
+  <section class="hero pg-hero">
+    <div class="wrap pg-hero-grid">
+      <div>
+        <p class="eyebrow"><span class="tick">●</span> {t(lang, 'pg.eyebrow')} · {t(lang, 'pg.engineLabel')} <a class="engine-ver" href={`https://github.com/quire-office/quire/releases/tag/${engineVersion}`}>{engineVersion}</a></p>
+        <h1 set:html={t(lang, 'pg.h1a')} />
+        <p class="sub" set:html={t(lang, 'pg.sub')} />
+      </div>
+      <div class="budget-callout">
         <span class="chip-sm">{t(lang, 'pg.budgetChip')}</span>
-        {t(lang, 'pg.budget')}
-      </p>
+        <p>{t(lang, 'pg.budget')}</p>
+      </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <!-- 拖放與選檔區域：用 label 做觸發器——手機瀏覽器對隱藏 input 的
-         JS .click() 常被攔，label 的原生輕觸啟用是唯一全平台可靠路徑。
-         accept 必須帶 MIME：Android 檔案 App 依 MIME 過濾，只給副檔名會導致
-         選檔清單全灰（手機無法選檔的根因）。DOCX 與 ODT 各自的 MIME 都要列齊。 -->
-    <label class="dropzone" id="dropzone" for="file-input">
-      <!-- 不可用 display:none：隱藏的 control 在桌面瀏覽器連 label 啟用一起失效，
-           改用視覺隱藏（保留 layout 與可啟用性），label 輕觸與 JS .click() 兩路都通 -->
-      <input type="file" id="file-input"
-             accept=".docx,.odt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/zip"
-             class="dz-file" />
-      <span class="chip" id="wasm-status-chip" data-engine-version={engineVersion}>{t(lang, 'pg.js.loading')}</span>
-      <p class="dz-title" set:html={t(lang, 'pg.dzTitle')} />
-      <p class="dz-sub" id="status-desc">{t(lang, 'pg.dzSubLoading')}</p>
+  <section class="wrap pg-workspace">
+    <!-- 拖放與選檔工作區：保留所有原生 label 與 ID 契約 -->
+    <div class="pg-shell">
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input type="file" id="file-input"
+               accept=".docx,.odt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/zip"
+               class="dz-file" />
+        <span class="chip" id="wasm-status-chip" data-engine-version={engineVersion}>{t(lang, 'pg.js.loading')}</span>
+        <p class="dz-title" set:html={t(lang, 'pg.dzTitle')} />
+        <p class="dz-sub" id="status-desc">{t(lang, 'pg.dzSubLoading')}</p>
 
-      <!-- 流式下載進度條 -->
-      <div class="progress-wrap" id="progress-wrap">
-        <div class="progress-bar" id="progress-bar"></div>
+        <div class="progress-wrap" id="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <p class="privacy-note" set:html={t(lang, 'pg.privacy')} />
+      </label>
+
+      <!-- 一鍵內建範例檔列：直接透過 File API 進入 playground.js 管線 -->
+      <div class="sample-bar">
+        <span class="sample-label">{t(lang, 'pg.samples.label')}</span>
+        <div class="sample-btns">
+          <button type="button" class="btn btn-sm btn-ghost sample-btn" data-sample="/playground/samples/typography-specimen.docx" data-name="typography-specimen.docx">
+            {t(lang, 'pg.samples.s1')}
+          </button>
+          <button type="button" class="btn btn-sm btn-ghost sample-btn" data-sample="/playground/samples/bilingual-table.docx" data-name="bilingual-table.docx">
+            {t(lang, 'pg.samples.s2')}
+          </button>
+        </div>
       </div>
-
-      <p class="privacy-note" set:html={t(lang, 'pg.privacy')} />
-    </label>
+    </div>
 
     <!-- 具體錯誤警示面板（預設隱藏） -->
     <div class="error-panel" id="error-panel" hidden role="alert">
@@ -93,7 +102,6 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
         </div>
       </div>
 
-      <!-- 紙張設定面板：與控制列同區，窄屏預設折疊；只在檔案載入後顯示 -->
       <details class="paper-panel" id="paper-panel" open>
         <summary class="paper-summary">{t(lang, 'pg.js.paper.title')}</summary>
         <div class="paper-body">
@@ -157,8 +165,8 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="spec-h">
-    <h2 id="spec-h">{t(lang, 'pg.spec.h')}</h2>
+  <section class="wrap pg-info-sec" aria-labelledby="spec-h">
+    <h2 id="spec-h"><span class="sec-no" aria-hidden="true">§ 01</span>{t(lang, 'pg.spec.h')}</h2>
     <table class="spec">
       <tbody>
         <tr>
@@ -189,9 +197,9 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     </table>
   </section>
 
-  <section class="wrap" aria-labelledby="status-h">
-    <h2 id="status-h">{t(lang, 'pg.status.h')}</h2>
-    <p set:html={t(lang, 'pg.status.lead')} />
+  <section class="wrap pg-info-sec" aria-labelledby="status-h">
+    <h2 id="status-h"><span class="sec-no" aria-hidden="true">§ 02</span>{t(lang, 'pg.status.h')}</h2>
+    <p class="pg-status-lead" set:html={t(lang, 'pg.status.lead')} />
     <div class="status-grid">
       <div class="status-card">
         <h3>{t(lang, 'pg.status.corpusH')}</h3>
@@ -213,13 +221,9 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     </div>
   </section>
 
-  <!-- 缺資產守門：quire_web.js 缺檔時模組載入直接失敗、重磅模組不會執行，
-       故用獨立 inline 腳本偵測資產 404 並顯示具體補救指示（不與引擎錯誤混淆） -->
   <script is:inline>
     (function () {
       "use strict";
-      // 文案由頁面 #pg-i18n 的 data-strings 帶入（來源＝i18n 字典）；
-      // 讀不到時退回英文，不顯示空白。
       var STR = {};
       try { STR = JSON.parse((document.getElementById("pg-i18n") || {}).dataset.strings || "{}"); } catch (e) { STR = {}; }
       var MISSING_HINT = STR.missingHint ||
@@ -251,53 +255,132 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
               if (bad) indicateMissingAssets(bad);
             });
           })
-          .catch(function () {}); // 網路層失敗交由引擎模組自身的錯誤面板處理
+          .catch(function () {});
       }
       window.addEventListener("load", function () {
         setTimeout(function () { check("quire_web_bg.wasm", "quire_web.js"); }, 400);
       });
+
+      /* 內建範例檔一鍵載入：抓本機靜態 .docx 經 DataTransfer 注入 #file-input */
+      document.querySelectorAll(".sample-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-sample");
+          var name = btn.getAttribute("data-name") || "sample.docx";
+          var input = document.getElementById("file-input");
+          var desc = document.getElementById("status-desc");
+          if (!url || !input) return;
+          if (desc) desc.textContent = (STR.sampleLoading || "Loading sample {name}…").replace("{name}", name);
+          fetch(url)
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.arrayBuffer();
+            })
+            .then(function (buf) {
+              var file = new File([buf], name, {
+                type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              });
+              var dt = new DataTransfer();
+              dt.items.add(file);
+              input.files = dt.files;
+              input.dispatchEvent(new Event("change", { bubbles: true }));
+            })
+            .catch(function (err) {
+              if (desc) desc.textContent = (STR.sampleErr || "Could not fetch sample ({msg}).").replace("{msg}", err.message || String(err));
+            });
+        });
+      });
     })();
   </script>
-  <!-- 引入 Playground 模組化驅動腳本 -->
   <script type="module" src="/playground/playground.js"></script>
 </Base>
 
 <style>
-  /* Playground 專屬樣式（Scoped） */
+  .pg-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 1.5rem 2.5rem;
+    align-items: end;
+  }
+
   .budget-callout {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--muted);
-    border-left: 2px solid var(--rule);
-    padding-left: 0.8rem;
-    margin-top: 1rem;
+    border: 1px solid var(--rule);
+    background: var(--bg-elevated);
+    padding: 0.9rem 1rem;
     line-height: 1.6;
+  }
+
+  .budget-callout p {
+    margin: 0.45rem 0 0;
+    max-width: none;
   }
 
   .chip-sm {
     display: inline-block;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    border: 1px solid var(--rule);
-    padding: 0.1rem 0.4rem;
-    margin-right: 0.4rem;
-    vertical-align: middle;
+    border: 1px solid var(--rule-strong);
+    color: var(--fg);
+    padding: 0.12rem 0.45rem;
   }
 
-  /* 引擎版本：eyebrow 內走同字級、僅以底線與次要色區分，不搶主標 */
   .eyebrow .engine-ver {
-    color: inherit;
+    color: var(--fg);
     text-decoration: underline;
     text-underline-offset: 0.18em;
-    text-decoration-color: var(--rule);
+    text-decoration-color: var(--rule-strong);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .eyebrow .engine-ver:hover { text-decoration-color: currentColor; }
 
-  /* 中文跑版修正：dropzone 訊息區塊一律左對齊＋行距 1.6 起，
-     不得出現「預/覽」式標點鋸字或 URL 反引號撕裂整段 */
+  .pg-workspace {
+    padding-top: 2rem;
+  }
+
+  .pg-shell {
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-elevated);
+  }
+
+  .pg-shell .dropzone {
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+    background: var(--panel);
+    transition: background-color 0.16s ease;
+  }
+
+  .pg-shell .dropzone:hover,
+  .pg-shell .dropzone:focus-within,
+  .pg-shell .dropzone.drag-over {
+    background: var(--panel-hover);
+  }
+
+  .sample-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-elevated);
+  }
+
+  .sample-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .sample-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
   .dropzone .dz-title,
   .dropzone .dz-sub,
   .dropzone .privacy-note {
@@ -308,83 +391,59 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     line-break: strict;
   }
 
-  .dropzone .dz-sub {
-    margin-inline: 0 auto; /* 區塊靠左收窄，不再整段偏右飄 */
-  }
-
   .dropzone .progress-wrap {
-    margin-left: 0;
-  }
-
-  .dropzone {
-    cursor: pointer;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-    user-select: none;
-    outline: none;
-  }
-
-  .dropzone:hover,
-  .dropzone:focus-visible,
-  .dropzone:focus-within,
-  .dropzone.drag-over {
-    border-color: var(--fg);
-    background-color: var(--panel-hover, rgba(255, 255, 255, 0.04));
+    margin: 0.9rem 0 0.5rem;
   }
 
   .chip-ready {
-    border-color: #2b8a3e;
-    color: #2b8a3e;
+    border-color: var(--status-live);
+    color: var(--status-live);
+    background: var(--status-live-bg);
   }
 
   .chip-success {
-    border-color: #2f9e44;
-    color: #2f9e44;
+    border-color: var(--status-live);
+    color: var(--status-live);
+    background: var(--status-live-bg);
   }
 
   .chip-error {
-    border-color: #e03131;
-    color: #e03131;
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+    background: var(--accent-bg);
   }
 
   .progress-wrap {
     width: 100%;
-    max-width: 320px;
-    height: 4px;
+    max-width: 340px;
+    height: 3px;
     background: var(--rule);
-    margin: 1rem auto 0.6rem;
     overflow: hidden;
-    border-radius: 2px;
   }
 
   .progress-bar {
     width: 0%;
     height: 100%;
-    background: var(--fg);
+    background: var(--accent-text);
     transition: width 0.12s ease;
   }
 
   .privacy-note {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--muted);
-    margin-top: 1.2rem;
-    /* 行內截圖實證：mono＋中文混排最易鋸行——左對齊＋行距 1.6＋禁則化折行 */
-    line-height: 1.7;
-    word-break: normal;
-    overflow-wrap: anywhere; /* 允許長檔名/URL 折行，但絕不撐破容器 */
-    line-break: strict;
+    margin: 0.9rem 0 0;
   }
 
   .privacy-note strong {
     color: var(--fg);
   }
 
-  /* 錯誤面板 */
   .error-panel {
-    border: 1px solid #e03131;
-    background: rgba(224, 49, 49, 0.06);
-    padding: 1.2rem 1.5rem;
-    margin-block: 1.5rem;
+    border: 1px solid var(--accent-text);
+    background: var(--accent-bg);
+    padding: 1.1rem 1.3rem;
+    margin-block: 1.4rem;
     text-align: left;
   }
 
@@ -392,31 +451,28 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
   }
 
   .error-badge {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    background: #e03131;
+    background: var(--vermilion);
     color: #fff;
-    padding: 0.15rem 0.45rem;
-    font-weight: 600;
+    padding: 0.14rem 0.45rem;
+    font-weight: 500;
   }
 
   .error-detail {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: #c92a2a;
+    font-size: 0.84rem;
+    color: var(--fg);
     line-height: 1.6;
-    margin-bottom: 0.6rem;
-    /* 原 word-break: break-all 會把 URL/檔名從任意字元撕行；改 anywhere 保留
-       長字串可折行的能力，僅在確實會溢出時才斷，正常中文不鋸字 */
-    word-break: normal;
+    margin-bottom: 0.5rem;
     overflow-wrap: anywhere;
-    white-space: pre-line; /* 引擎指示訊息保留 \n 換行，閱讀性優先 */
+    white-space: pre-line;
   }
 
   .error-hint {
@@ -425,9 +481,8 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     margin: 0;
   }
 
-  /* 預覽面板與工具列 */
   .viewer-panel {
-    margin-block: 2rem;
+    margin-block: 1.8rem;
   }
 
   .viewer-toolbar {
@@ -439,85 +494,91 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     background: var(--panel);
     border: 1px solid var(--rule);
     padding: 0.6rem 1rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
   }
 
   .toolbar-left {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .btn-sm {
-    padding: 0.35rem 0.75rem;
-    font-size: 0.78rem;
-    cursor: pointer;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.72rem;
   }
 
   .btn-sm:disabled {
     opacity: 0.35;
     cursor: not-allowed;
-    border-color: var(--rule);
   }
 
   .page-info {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-left: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-left: 0.35rem;
   }
 
   .toolbar-right {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--muted);
   }
 
-  /* 截圖實證：「（22.6 KB)，全篇共 11 頁。可在下方翻頁預 覽。」被右對齊＋
-     mono 折行鋸開——改左對齊、禁則化折行、行距 1.6，允許在必要時折成兩行 */
   .doc-meta {
     display: inline-block;
-    text-align: left;
-    line-height: 1.6;
-    white-space: normal;
-    word-break: normal;
+    line-height: 1.5;
     overflow-wrap: anywhere;
-    line-break: strict;
-    max-width: 32rem;
   }
 
   .canvas-viewport {
-    background: #2a2a2a;
-    padding: 2rem 1rem;
+    background: #101216;
+    padding: 1.8rem 1rem;
     border: 1px solid var(--rule);
     overflow-x: auto;
     text-align: center;
   }
 
   .canvas-viewport canvas {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
     max-width: 100%;
     height: auto;
     display: inline-block;
     background: #ffffff;
   }
 
-  /* Status 區塊網格 */
+  .pg-info-sec {
+    padding-top: 3rem;
+  }
+
+  .pg-info-sec h2 {
+    margin-bottom: 1.2rem;
+  }
+
+  .pg-status-lead {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .pg-status-lead strong {
+    color: var(--fg);
+  }
+
   .status-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.2rem;
-    margin-top: 1.2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
   }
 
   .status-card {
-    border: 1px solid var(--rule);
-    background: var(--panel);
-    padding: 1.2rem 1.4rem;
+    background: var(--bg-elevated);
+    padding: 1.25rem 1.35rem;
   }
 
   .status-card h3 {
-    font-family: var(--font-serif);
     font-size: 1.05rem;
     margin-bottom: 0.6rem;
   }
@@ -527,47 +588,28 @@ jsStrings.ready = jsStrings.ready.replace('{ver}', engineVersion);
     line-height: 1.6;
     color: var(--muted);
     margin: 0;
-    word-break: normal;
-    overflow-wrap: break-word;
-    line-break: strict;
   }
 
   .limitations-list {
     margin: 0;
     padding-left: 1.1rem;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     line-height: 1.6;
     color: var(--muted);
-    word-break: normal;
-    overflow-wrap: break-word;
-    line-break: strict;
   }
 
   .limitations-list li {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
   }
 
-  /* 手機窄屏（≤640px）：mixed mono/CJK 進一步確保不單字撐爆、不鋸字 */
-  @media (max-width: 640px) {
-    .dropzone .dz-title {
-      font-size: 1.15rem;
-    }
+  .limitations-list strong {
+    color: var(--fg);
+  }
 
-    .dropzone .dz-sub,
-    .budget-callout,
-    .privacy-note {
-      font-size: 0.74rem;
-      overflow-wrap: anywhere;
-    }
-
-    .viewer-toolbar {
-      align-items: flex-start;
-    }
-
-    .toolbar-right,
-    .doc-meta {
-      text-align: left;
-      max-width: 100%;
+  @media (max-width: 900px) {
+    .pg-hero-grid,
+    .status-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

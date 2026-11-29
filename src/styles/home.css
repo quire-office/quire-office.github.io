@@ -1,164 +1,794 @@
-/* Quire home — Proposal D「The Sheet」：byte-rain / 3D 紙堆 / 断行劇場 / reflow lab.
-   全部樣式收在 .quire-home 之下，避免與 global.css 的 .hero/.stats/.btn 衝突。 */
+/* Quire Home — Direction B「Precision Systems」樣式
+   全語意變數驅動，深淺雙主題零對比盲區。 */
 
-.quire-home .dark-sec{background:var(--charcoal);color:#EDEAE3}
+.quire-home .hero-b {
+  padding-block: clamp(2.4rem, 5vw, 4.2rem) clamp(2.6rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+  background:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  position: relative;
+}
 
-/* ── hero：3D 紙堆 ─────────────────────────────────────── */
-.quire-home .hero-d{padding:clamp(3.4rem,7vw,6rem) 0 22vh;position:relative;overflow:hidden}
-.quire-home .hero-d .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);
-  gap:3rem;align-items:center;position:relative;z-index:3}
-.quire-home .kicker{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.18em;
-  text-transform:uppercase;color:#A8A59D;margin:0 0 1.5rem}
-.quire-home .kicker b{color:var(--vermilion);font-weight:400}
-.quire-home .kicker-row{display:flex;align-items:baseline;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap}
-.quire-home .kicker-row .kicker{margin-bottom:1.5rem}
-.quire-home .kicker-gh{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem;
-  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-  color:#EDEAE3;text-decoration:none;border-bottom:1px solid rgba(237,234,227,.35);padding-bottom:.15rem}
-.quire-home .kicker-gh:hover{color:var(--vermilion);border-bottom-color:var(--vermilion)}
-.quire-home .hero-d h1{font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.025em;
-  font-weight:600;margin:0 0 1.3rem;text-wrap:balance;color:#EDEAE3}
-.quire-home .hero-d h1 .lit{color:var(--vermilion)}
-.quire-home .hero-d .lede{color:#A8A59D;font-size:1.06rem;max-width:44ch}
-.quire-home .hero-d .lede p{max-width:none}
-.quire-home .hero-d .lede p[lang="zh-Hant"]{font-family:var(--font-serif);margin-top:.6rem;font-size:.95em}
-.quire-home .hero-actions{display:flex;gap:.9rem;margin-top:2rem;flex-wrap:wrap}
-.quire-home .hero-d .btn-ghost{border-color:rgba(237,234,227,.4);color:#EDEAE3}
-.quire-home .hero-d .btn-ghost:hover{background:#EDEAE3;color:var(--charcoal)}
-.quire-home .hero-d .cta-note{display:inline-block;margin-left:.5em;font:400 10px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.quire-home .hero-b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 22% 30%, transparent 0%, var(--bg) 72%);
+  pointer-events: none;
+}
 
-.quire-home .rain{position:absolute;inset:0;opacity:.10;pointer-events:none;
-  font-family:var(--font-mono);font-size:11px;line-height:1.9;color:#EDEAE3;overflow:hidden;
-  columns:14;column-gap:1rem;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0 42%,#000 58%);
-  mask-image:linear-gradient(90deg,transparent 0 42%,#000 58%)}
-.quire-home .rain span{display:block;white-space:nowrap}
+.quire-home .hero-b-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(1.8rem, 4vw, 3.2rem);
+  align-items: center;
+}
 
-.quire-home .stack-zone{perspective:1600px;min-height:30rem;position:relative}
-.quire-home .scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.quire-home .tilt{position:absolute;inset:0;transform-style:preserve-3d}
-.quire-home .plane{position:absolute;left:50%;top:50%;width:min(30rem,86%);aspect-ratio:1/1.32;
-  transform-style:preserve-3d;transition:filter .3s;cursor:pointer;outline-offset:4px}
-.quire-home .plane:focus-visible{outline:2px solid var(--vermilion)}
-.quire-home .plane .card{position:absolute;inset:0;padding:1.5rem 1.6rem;overflow:hidden}
-.quire-home .p-bytes .card{background:#2a2d33;border:1px solid rgba(237,234,227,.22);color:#5c6069;
-  font-family:var(--font-mono);font-size:10.5px;line-height:1.85;letter-spacing:.04em}
-.quire-home .p-bytes .card b{color:#8a8f99;font-weight:400}
-.quire-home .p-bytes .card .r{color:var(--vermilion)}
-.quire-home .p-lines .card{border:1px solid rgba(196,49,32,.55);background:rgba(196,49,32,.05)}
-.quire-home .p-lines .tick{position:absolute;height:2px;background:var(--vermilion)}
-.quire-home .p-lines .ln{position:absolute;height:1px;background:rgba(237,234,227,.35)}
-.quire-home .p-type .card{background:var(--paper);color:var(--ink);
-  clip-path:polygon(0 0,calc(100% - 3rem) 0,100% 3rem,100% 100%,0 100%);
-  font-size:14.5px;line-height:1.85;font-family:var(--font-serif)}
-.quire-home .p-type .card p{margin:0 0 .8em;max-width:none}
-.quire-home .p-type .card .hd{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;
-  color:var(--muted);margin-bottom:1rem;text-transform:uppercase}
-.quire-home .p-type .card .red{color:var(--vermilion)}
-.quire-home .plane .chip{position:absolute;left:50%;bottom:-2.4rem;
-  transform:translateX(-50%) rotateX(38deg);
-  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-  color:#A8A59D;border:1px solid rgba(237,234,227,.22);padding:.22rem .6rem;
-  background:var(--charcoal);opacity:0;transition:opacity .3s;white-space:nowrap}
-.quire-home .scene[data-focus] .plane{filter:saturate(.55) opacity(.5)}
-.quire-home .scene[data-focus="bytes"] .p-bytes,
-.quire-home .scene[data-focus="lines"] .p-lines,
-.quire-home .scene[data-focus="type"] .p-type{filter:none}
-.quire-home .scene[data-focus="bytes"] .p-bytes .chip,
-.quire-home .scene[data-focus="lines"] .p-lines .chip,
-.quire-home .scene[data-focus="type"] .p-type .chip{opacity:1}
-.quire-home .scroll-cue{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:5;
-  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;color:#A8A59D;text-transform:uppercase}
-.quire-home .scroll-cue i{display:block;width:1px;height:2.2rem;background:var(--vermilion);
-  margin:.5rem auto 0;animation:qcue 1.6s ease-in-out infinite}
-@keyframes qcue{0%{transform:scaleY(.2);transform-origin:top;opacity:0}
-  30%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
-.quire-home .stack-hint{position:absolute;right:0;bottom:1.2rem;z-index:5;margin:0;
-  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;color:#6f6d68;text-align:right}
-@media(max-width:900px){.quire-home .stack-hint{display:none}}
+.quire-home .hero-copy h1 {
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.45rem);
+  line-height: 1.06;
+  margin-bottom: 1.1rem;
+}
 
-/* ── pipeline（sticky rail＋SVG 描線）───────────────────── */
-.quire-home .pipe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;
-  padding-block:4.5rem}
-.quire-home .pipe-sticky{position:sticky;top:5rem;align-self:start}
-.quire-home .pipe-sticky h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0 0 1rem}
-.quire-home .pipe-sticky p{color:var(--muted);max-width:32ch}
-.quire-home .rail{margin-top:1.8rem;display:flex;flex-direction:column;gap:.4rem}
-.quire-home .rail button{all:unset;cursor:pointer;display:flex;gap:.8rem;align-items:baseline;
-  font-family:var(--font-mono);font-size:.73rem;letter-spacing:.08em;color:var(--muted);padding:.26rem 0}
-.quire-home .rail button .no{color:rgba(17,17,17,.25)}
-.quire-home .rail button.on{color:var(--ink)}
-.quire-home .rail button.on .no{color:var(--vermilion)}
-.quire-home .rail button:focus-visible{outline:2px solid var(--vermilion);outline-offset:3px}
-.quire-home .stage{border-top:1px solid var(--rule);padding:3rem 0 3.4rem;min-height:70vh}
-.quire-home .stage:last-child{border-bottom:1px solid var(--rule)}
-.quire-home .stage .tag{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--vermilion);display:block;margin-bottom:.8rem}
-.quire-home .stage h3{font-size:clamp(1.35rem,2.2vw,1.8rem);font-weight:600;margin:0 0 1rem}
-.quire-home .stage p{color:var(--muted);max-width:52ch}
-.quire-home .fig{margin-top:1.6rem;border:1px solid var(--rule);background:var(--panel);padding:1.3rem}
-.quire-home .fig svg{width:100%;height:auto;display:block}
-.quire-home .dl{stroke:#111;stroke-width:1.4;fill:none}
-.quire-home .dl-red{stroke:var(--vermilion)}
-.quire-home .dotfill{fill:#111}.quire-home .dotred{fill:var(--vermilion)}
-.quire-home .ln{font-family:var(--font-mono);font-size:10.5px;fill:#595753}
+.quire-home .hero-copy h1 .lit {
+  color: var(--accent-text);
+}
 
-/* ── 断行劇場（scrub）─────────────────────────────────── */
-.quire-home .theatre{background:var(--panel);border-block:1px solid var(--rule);min-height:230vh}
-.quire-home .theatre-sticky{position:sticky;top:4.4rem;min-height:calc(100vh - 4.4rem);
-  display:flex;align-items:center;padding-block:3rem}
-.quire-home .theatre-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);
-  gap:3rem;width:100%}
-.quire-home .kicker2{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 .8rem}
-.quire-home .kicker2 em{color:var(--vermilion);font-style:normal}
-.quire-home .galley{font-size:1.04rem;line-height:1.85;font-family:var(--font-serif)}
-.quire-home .galley .line{display:block;text-align:justify;hyphens:auto;cursor:crosshair}
-.quire-home .galley .line:hover{background:rgba(196,49,32,.06)}
-.quire-home .galley .brk{display:none;color:var(--vermilion);font-family:var(--font-mono);
-  font-size:.7em;vertical-align:.45em;margin-left:.3em}
-.quire-home .galley .badness{display:none;font-family:var(--font-mono);font-size:.62rem;
-  color:var(--vermilion);margin-left:.5em}
-.quire-home .galley .line.lit .brk,.quire-home .galley .line.lit .badness{display:inline-block}
-.quire-home .proof-side p{font-size:.95rem;color:var(--muted)}
-.quire-home .proof-side .stat{font-family:var(--font-mono);font-size:.8rem;
-  border-top:1px solid var(--rule);padding-top:.8rem;margin-top:1.2rem}
-.quire-home .proof-side .stat b{color:var(--vermilion);font-weight:400}
+.quire-home .hero-lede p {
+  font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+  color: var(--muted);
+  max-width: 52ch;
+  margin-bottom: 0;
+}
 
-/* ── reflow lab ───────────────────────────────────────── */
-.quire-home .lab{padding:5rem 0}
-.quire-home .lab h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;margin:0 0 .6rem;color:#EDEAE3}
-.quire-home .lab .sub{color:#A8A59D;max-width:56ch;margin-bottom:2rem}
-.quire-home .lab .sub span{font-family:var(--font-serif)}
-.quire-home .lab-frame{border:1px solid rgba(237,234,227,.25);background:var(--paper);
-  color:var(--ink);padding:2rem}
-.quire-home .lab-text{font-size:17px;line-height:1.78;text-align:justify;hyphens:auto;max-width:100%;
-  font-family:var(--font-serif);
-  transition:width .45s cubic-bezier(.2,.8,.2,1),font-size .3s}
-.quire-home .controls{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.3rem;align-items:center}
-.quire-home .ctrl{display:flex;align-items:center;gap:.8rem;font-family:var(--font-mono);
-  font-size:.7rem;letter-spacing:.08em;color:#A8A59D;text-transform:uppercase}
-.quire-home input[type=range]{-webkit-appearance:none;appearance:none;width:11rem;height:2px;
-  background:rgba(237,234,227,.4);outline:none}
-.quire-home input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
-  background:var(--vermilion);cursor:pointer;border:0}
-.quire-home input[type=range]:focus-visible{outline:2px solid var(--vermilion);outline-offset:4px}
-.quire-home .lab-meta{margin-left:auto;font-family:var(--font-mono);font-size:.72rem;color:#EDEAE3}
-.quire-home .lab-meta b{color:var(--vermilion);font-weight:400}
+.quire-home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.55rem;
+}
 
-/* ── counters / ledger（沿用 global 的 .stats/.fmt 語彙，這裡只補 home 差異）── */
-.quire-home .stats{margin-block:0 0}
+.quire-home .btn-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  padding-left: 0.4rem;
+  border-left: 1px solid currentColor;
+}
 
-@media(max-width:900px){
-  .quire-home .hero-d .wrap{grid-template-columns:1fr}
-  .quire-home .stack-zone{min-height:24rem}
-  .quire-home .hero-d{padding-bottom:16vh}
-  .quire-home .pipe{grid-template-columns:1fr;gap:1rem}
-  .quire-home .pipe-sticky{position:static}
-  .quire-home .stage{min-height:auto}
-  .quire-home .rain{columns:6}
-  .quire-home .theatre{min-height:auto}
-  .quire-home .theatre-sticky{position:static;min-height:0}
-  .quire-home .theatre-inner{grid-template-columns:1fr}
+/* ── 3-Cell CI Telemetry Strip ── */
+.quire-home .telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.85rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-elevated);
+}
+
+.quire-home .tel-cell {
+  padding: 0.85rem 0.95rem;
+}
+
+.quire-home .tel-cell + .tel-cell {
+  border-left: 1px solid var(--rule);
+}
+
+.quire-home .tel-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.22rem);
+  font-weight: 500;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.2rem;
+}
+
+.quire-home .tel-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ── Interactive Mini-Workbench ── */
+.quire-home .workbench {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quire-home .wb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.quire-home .wb-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg);
+  letter-spacing: 0.03em;
+}
+
+.quire-home .wb-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--vermilion);
+  display: inline-block;
+}
+
+.quire-home .wb-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quire-home .wb-tabs {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.quire-home .wb-tab,
+.quire-home .wb-kp-btn {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.quire-home .wb-tab + .wb-tab {
+  border-left: 1px solid var(--rule);
+}
+
+.quire-home .wb-tab.on {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.quire-home .wb-kp-btn {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.quire-home .wb-kp-btn.on {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  background: var(--accent-bg);
+}
+
+.quire-home .wb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-height: 21rem;
+}
+
+.quire-home .workbench[data-view="page"] .wb-body {
+  grid-template-columns: 1fr;
+}
+
+.quire-home .workbench[data-view="page"] .wb-xml-pane {
+  display: none;
+}
+
+.quire-home .workbench[data-view="xml"] .wb-body {
+  grid-template-columns: 1fr;
+}
+
+.quire-home .workbench[data-view="xml"] .wb-page-pane {
+  display: none;
+}
+
+.quire-home .wb-page-pane {
+  padding: 1rem;
+  background: var(--panel);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.quire-home .wb-sheet {
+  width: 100%;
+  background: #FAF8F4;
+  color: #111111;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  padding: 1.05rem 1.15rem 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.quire-home .wb-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--vermilion);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.quire-home .wb-sheet-hd,
+.quire-home .wb-sheet-ft {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #595753;
+}
+
+.quire-home .wb-sheet-hd {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.14);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
+  padding-right: 1.3rem;
+}
+
+.quire-home .wb-sheet-ft {
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+  padding-top: 0.45rem;
+  margin-top: auto;
+}
+
+.quire-home .wb-line {
+  margin: 0 0 0.55rem;
+  max-width: none;
+  text-align: justify;
+  color: #111111;
+}
+
+.quire-home .wb-line code {
+  background: rgba(17, 17, 17, 0.07);
+  border-color: rgba(17, 17, 17, 0.14);
+  color: #111111;
+  font-size: 0.84em;
+}
+
+.quire-home .wb-line-red {
+  color: #C43120;
+  font-weight: 500;
+}
+
+.quire-home .kp-mark {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #C43120;
+  margin-left: 0.35rem;
+  vertical-align: 0.1em;
+}
+
+.quire-home .wb-sheet.show-kp .kp-mark {
+  display: inline;
+}
+
+.quire-home .wb-xml-pane {
+  border-left: 1px solid var(--rule);
+  background: #14161A;
+  color: #D8D5CE;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quire-home .wb-inspector-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid rgba(237, 234, 227, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9C9991;
+}
+
+.quire-home .wb-badge-red {
+  color: #E4574A;
+  border: 1px solid rgba(228, 87, 74, 0.45);
+  background: rgba(228, 87, 74, 0.12);
+  padding: 0.12rem 0.4rem;
+  font-size: 0.58rem;
+}
+
+.quire-home .wb-code {
+  margin: 0;
+  padding: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.quire-home .wb-code code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+  color: #D8D5CE;
+}
+
+.quire-home .c-dim { color: #7B7D85; }
+.quire-home .c-tag { color: #9BB7D4; }
+.quire-home .c-attr { color: #D4B483; }
+.quire-home .c-str { color: #8AC99A; }
+.quire-home .c-hex { color: #8A8E98; }
+.quire-home .c-red { color: #E4574A; font-weight: 500; }
+
+/* ── Sections ── */
+.quire-home .sec-block {
+  padding-block: clamp(3rem, 5.5vw, 4.4rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.quire-home .sec-block:last-child {
+  border-bottom: 0;
+}
+
+.quire-home .sec-alt {
+  background: var(--bg-elevated);
+}
+
+.quire-home .sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+
+.quire-home .sec-sub {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+  font-size: 0.96rem;
+}
+
+.quire-home .sec-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.quire-home .sec-link:hover {
+  text-decoration: underline;
+}
+
+/* ── § 01 Format Matrix Bento Grid ── */
+.quire-home .bento-formats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.quire-home .fmt-card {
+  background: var(--bg-elevated);
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.16s ease;
+}
+
+.quire-home .fmt-card:hover {
+  background: var(--panel);
+}
+
+.quire-home .fmt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.quire-home .fmt-name {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+}
+
+.quire-home .fmt-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--muted);
+}
+
+.quire-home .fmt-pill.live {
+  color: var(--status-live);
+  border-color: var(--status-live);
+  background: var(--status-live-bg);
+}
+
+.quire-home .fmt-pill.doing {
+  color: var(--status-doing);
+  border-color: var(--status-doing);
+  background: var(--status-doing-bg);
+}
+
+.quire-home .fmt-arch {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin: 0 0 0.45rem;
+}
+
+.quire-home .fmt-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── § 02 3-Stage Architecture Pipeline ── */
+.quire-home .pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.quire-home .pipe-card {
+  background: var(--bg);
+  padding: 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.quire-home .pipe-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.6rem;
+}
+
+.quire-home .pipe-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.55rem;
+}
+
+.quire-home .pipe-card p {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.quire-home .pipe-fig {
+  margin: auto 0 0;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: 0.85rem;
+}
+
+.quire-home .pipe-fig svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.quire-home .dl {
+  stroke: var(--fg);
+  stroke-width: 1.3;
+  fill: none;
+}
+
+.quire-home .dl-muted {
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+
+.quire-home .dl-red {
+  stroke: var(--accent-text);
+}
+
+.quire-home .dotred {
+  fill: var(--accent-text);
+}
+
+.quire-home .ln {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+.quire-home .ln-red {
+  fill: var(--accent-text);
+}
+
+/* ── § 03 Interactive Reflow & Break Lab ── */
+.quire-home .lab-shell {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+}
+
+.quire-home .lab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.quire-home .lab-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
+  align-items: center;
+}
+
+.quire-home .ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quire-home .ctrl-val {
+  color: var(--fg);
+  min-width: 2.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quire-home input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9rem;
+  height: 2px;
+  background: var(--rule-strong);
+  outline: none;
+}
+
+.quire-home input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-text);
+  cursor: pointer;
+  border: 0;
+}
+
+.quire-home .lab-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.quire-home .lab-meta b {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.quire-home .lab-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quire-home .lab-col {
+  padding: 1.15rem;
+}
+
+.quire-home .lab-col + .lab-col {
+  border-left: 1px solid var(--rule);
+}
+
+.quire-home .lab-col-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.quire-home .lab-col-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.quire-home .lab-col-title.kp {
+  color: var(--accent-text);
+}
+
+.quire-home .lab-col-hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.quire-home .lab-paper {
+  background: #FAF8F4;
+  color: #111111;
+  border: 1px solid var(--rule);
+  padding: 1.25rem 1.35rem;
+}
+
+.quire-home .lab-text {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 100%;
+  transition: width 0.28s ease, font-size 0.2s ease;
+}
+
+.quire-home .lab-text code {
+  background: rgba(17, 17, 17, 0.07);
+  border-color: rgba(17, 17, 17, 0.14);
+  color: #111111;
+}
+
+.quire-home .lab-greedy {
+  text-align: left;
+  hyphens: none;
+}
+
+.quire-home .lab-kp {
+  text-align: justify;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+/* ── § 04 Evidence Cards ── */
+.quire-home .evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.quire-home .ev-card {
+  background: var(--bg);
+  padding: 1.25rem 1.3rem;
+}
+
+.quire-home .ev-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 0.45rem;
+}
+
+.quire-home .ev-lbl {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── § 05 Today Card ── */
+.quire-home .today-card {
+  border: 1px solid var(--rule-strong);
+  background: var(--panel);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2.4rem;
+  align-items: center;
+}
+
+.quire-home .today-card p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.quire-home .today-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 11rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .quire-home .hero-b-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quire-home .bento-formats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quire-home .pipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .quire-home .wb-body,
+  .quire-home .lab-compare,
+  .quire-home .evidence-grid,
+  .quire-home .today-card {
+    grid-template-columns: 1fr;
+  }
+
+  .quire-home .wb-xml-pane {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .quire-home .lab-col + .lab-col {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .quire-home .telemetry-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .quire-home .tel-cell + .tel-cell {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .quire-home .bento-formats {
+    grid-template-columns: 1fr;
+  }
+
+  .quire-home .today-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }

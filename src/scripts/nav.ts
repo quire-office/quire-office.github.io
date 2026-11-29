@@ -1,4 +1,4 @@
-/* --- 導覽收合腳本：hamburger ⇄ drawer，含 Esc / 點遮罩收合 ----------- */
+/* --- 導覽收合與主題切換腳本：hamburger ⇄ drawer + Dark/Light toggle --- */
 const btn = document.querySelector('.site-menu-btn');
 const nav = document.getElementById('site-nav');
 if (btn && nav) {
@@ -15,17 +15,33 @@ if (btn && nav) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
       close();
-      btn.focus();
+      (btn as HTMLElement).focus();
     }
   });
-  /* 點側邊欄外的遮罩收合 */
   document.addEventListener('click', (e) => {
     if (!document.body.classList.contains('nav-open')) return;
-    if (nav.contains(e.target) || btn.contains(e.target)) return;
+    if (nav.contains(e.target as Node) || btn.contains(e.target as Node)) return;
     close();
   });
-  /* 導覽內連結被點擊後收合（SPA 式體感） */
   nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
-  /* 寬度回到桌機時自動清態 */
-  matchMedia('(min-width: 820.5px)').addEventListener('change', close);
+  matchMedia('(min-width: 860.5px)').addEventListener('change', close);
+}
+
+/* --- 手動深淺色主題切換（預設深炭黑，寫入 localStorage） --- */
+const themeBtn = document.getElementById('theme-toggle');
+if (themeBtn) {
+  const syncAria = () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    themeBtn.setAttribute('aria-pressed', String(cur === 'light'));
+  };
+  syncAria();
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('quire-theme', next);
+    } catch (_) {}
+    syncAria();
+  });
 }

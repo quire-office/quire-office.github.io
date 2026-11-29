@@ -5,6 +5,14 @@ import { t } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
+
+const overview = [
+  { id: 'rm-docx', name: 'DOCX', status: 'done', label: t(lang, 'roadmap.status.done') },
+  { id: 'rm-xlsx', name: 'XLSX', status: 'doing', label: t(lang, 'roadmap.status.doing') },
+  { id: 'rm-odf', name: 'ODF / ODT', status: 'doing', label: t(lang, 'roadmap.status.doing') },
+  { id: 'rm-doc', name: 'Legacy DOC', status: 'planned', label: t(lang, 'roadmap.status.planned') },
+  { id: 'rm-pptx', name: 'PPTX', status: 'planned', label: t(lang, 'roadmap.status.planned') },
+];
 ---
 <Base
   title={t(lang, 'roadmap.title')}
@@ -17,12 +25,28 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
       <p class="eyebrow"><span class="tick">●</span> {t(lang, 'roadmap.eyebrow')}</p>
       <h1>{t(lang, 'roadmap.h1')}</h1>
       <p class="sub">{t(lang, 'roadmap.sub')}</p>
+
+      <nav class="rm-overview" aria-label={t(lang, 'roadmap.overview.aria')}>
+        {overview.map((o) => (
+          <a class={`rm-ov-card is-${o.status}`} href={`#${o.id}`}>
+            <span class="rm-ov-name">{o.name}</span>
+            <span class="rm-ov-state">{o.label}</span>
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 
   <section class="wrap roadmap">
-    <ol class="timeline" aria-label={t(lang, 'roadmap.timelineAria')}>
-      <li class="tl-item tl-done" data-reveal>
+    <div class="rm-filters" role="group" aria-label={t(lang, 'roadmap.filter.aria')}>
+      <button type="button" class="rm-fbtn on" data-rm-filter="all" aria-pressed="true">{t(lang, 'roadmap.filter.all')}</button>
+      <button type="button" class="rm-fbtn" data-rm-filter="done" aria-pressed="false">{t(lang, 'roadmap.status.done')}</button>
+      <button type="button" class="rm-fbtn" data-rm-filter="doing" aria-pressed="false">{t(lang, 'roadmap.status.doing')}</button>
+      <button type="button" class="rm-fbtn" data-rm-filter="planned" aria-pressed="false">{t(lang, 'roadmap.status.planned')}</button>
+    </div>
+
+    <ol class="timeline" id="rm-timeline" aria-label={t(lang, 'roadmap.timelineAria')}>
+      <li class="tl-item tl-done" id="rm-docx" data-status="done" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.done')}</span><span class="tl-phase">DOCX</span></p>
@@ -36,8 +60,11 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
             <li>{t(lang, 'roadmap.docx.l6')}</li>
             <li>{t(lang, 'roadmap.docx.l7')}</li>
           </ul>
-          <div class="tl-records">
-            <p class="tl-records-label">{t(lang, 'roadmap.records.doneLabel')}</p>
+          <details class="tl-records">
+            <summary class="tl-records-summary">
+              <span>{t(lang, 'roadmap.records.doneLabel')}</span>
+              <span class="tl-records-count">{t(lang, 'roadmap.records.toggle').replace('{n}', '15')}</span>
+            </summary>
             <ul class="tl-record-list">
               <li><a href="https://github.com/quire-office/quire/commit/dbc63c9"><span class="tl-hash">dbc63c9</span>{t(lang, 'roadmap.docx.r1')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/8d3f401"><span class="tl-hash">8d3f401</span>{t(lang, 'roadmap.docx.r2')}</a></li>
@@ -55,11 +82,11 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
               <li><a href="https://github.com/quire-office/quire/releases/tag/v0.1.0-beta.16"><span class="tl-hash">beta.16</span>{t(lang, 'roadmap.docx.r14')}</a></li>
               <li><a href="https://github.com/quire-office/quire/releases/tag/v0.1.0-beta.17"><span class="tl-hash">beta.17</span>{t(lang, 'roadmap.docx.r15')}</a></li>
             </ul>
-          </div>
+          </details>
         </article>
       </li>
 
-      <li class="tl-item tl-doing" data-reveal>
+      <li class="tl-item tl-doing" id="rm-xlsx" data-status="doing" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.doing')}</span><span class="tl-phase">XLSX</span></p>
@@ -69,18 +96,21 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
             <li>{t(lang, 'roadmap.xlsx.l2')}</li>
             <li>{t(lang, 'roadmap.xlsx.l3')}</li>
           </ul>
-          <div class="tl-records">
-            <p class="tl-records-label">{t(lang, 'roadmap.records.progressLabel')}</p>
+          <details class="tl-records">
+            <summary class="tl-records-summary">
+              <span>{t(lang, 'roadmap.records.progressLabel')}</span>
+              <span class="tl-records-count">{t(lang, 'roadmap.records.toggle').replace('{n}', '3')}</span>
+            </summary>
             <ul class="tl-record-list">
               <li><a href="https://github.com/quire-office/quire/commit/3ea86a1"><span class="tl-hash">3ea86a1</span>{t(lang, 'roadmap.xlsx.r1')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/5ffcde0"><span class="tl-hash">5ffcde0</span>{t(lang, 'roadmap.xlsx.r2')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/0cf849a"><span class="tl-hash">0cf849a</span>{t(lang, 'roadmap.xlsx.r3')}</a></li>
             </ul>
-          </div>
+          </details>
         </article>
       </li>
 
-      <li class="tl-item tl-doing" data-reveal>
+      <li class="tl-item tl-doing" id="rm-odf" data-status="doing" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.doing')}</span><span class="tl-phase">OpenDocument</span></p>
@@ -89,36 +119,39 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
             <li set:html={t(lang, 'roadmap.odf.l1')} />
             <li>{t(lang, 'roadmap.odf.l2')}</li>
             <li set:html={t(lang, 'roadmap.odf.l3')} />
-            <li>{t(lang, 'roadmap.odf.l4')}</li>
+            <li set:html={t(lang, 'roadmap.odf.l4')} />
             <li set:html={t(lang, 'roadmap.odf.l5')} />
           </ul>
-          <div class="tl-records">
-            <p class="tl-records-label">{t(lang, 'roadmap.records.progressLabel')}</p>
+          <details class="tl-records">
+            <summary class="tl-records-summary">
+              <span>{t(lang, 'roadmap.records.progressLabel')}</span>
+              <span class="tl-records-count">{t(lang, 'roadmap.records.toggle').replace('{n}', '4')}</span>
+            </summary>
             <ul class="tl-record-list">
               <li><a href="https://github.com/quire-office/quire/commit/5b84323"><span class="tl-hash">5b84323</span>{t(lang, 'roadmap.odf.r1')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/b0a41c0"><span class="tl-hash">b0a41c0</span>{t(lang, 'roadmap.odf.r2')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/735fae5"><span class="tl-hash">735fae5</span>{t(lang, 'roadmap.odf.r3')}</a></li>
               <li><a href="https://github.com/quire-office/quire/commit/e11ff88"><span class="tl-hash">e11ff88</span>{t(lang, 'roadmap.odf.r4')}</a></li>
             </ul>
-          </div>
+          </details>
           <p class="tl-note">{t(lang, 'roadmap.odf.note')}</p>
         </article>
       </li>
 
-      <li class="tl-item tl-planned" data-reveal>
+      <li class="tl-item tl-planned" id="rm-doc" data-status="planned" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">Legacy DOC</span></p>
           <h2>{t(lang, 'roadmap.doc.h2')}</h2>
           <ul class="tl-list">
             <li set:html={t(lang, 'roadmap.doc.l1')} />
-            <li>{t(lang, 'roadmap.doc.l2')}</li>
+            <li set:html={t(lang, 'roadmap.doc.l2')} />
             <li>{t(lang, 'roadmap.doc.l3')}</li>
           </ul>
         </article>
       </li>
 
-      <li class="tl-item tl-planned" data-reveal>
+      <li class="tl-item tl-planned" id="rm-depth" data-status="planned" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">{t(lang, 'roadmap.phase.docxDepth')}</span></p>
@@ -130,7 +163,7 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
         </article>
       </li>
 
-      <li class="tl-item tl-planned" data-reveal>
+      <li class="tl-item tl-planned" id="rm-pptx" data-status="planned" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">PPTX</span></p>
@@ -142,7 +175,7 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
         </article>
       </li>
 
-      <li class="tl-item tl-planned" data-reveal>
+      <li class="tl-item tl-planned" id="rm-products" data-status="planned" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">{t(lang, 'roadmap.phase.products')}</span></p>
@@ -155,7 +188,7 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
         </article>
       </li>
 
-      <li class="tl-item tl-planned" data-reveal>
+      <li class="tl-item tl-planned" id="rm-structure" data-status="planned" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
           <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">{t(lang, 'roadmap.phase.structure')}</span></p>
@@ -166,3 +199,22 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
     </ol>
   </section>
 </Base>
+
+<script>
+  const btns = document.querySelectorAll('[data-rm-filter]');
+  const items = document.querySelectorAll('#rm-timeline .tl-item');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.getAttribute('data-rm-filter') || 'all';
+      btns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      items.forEach((item) => {
+        const st = item.getAttribute('data-status');
+        (item as HTMLElement).hidden = f !== 'all' && st !== f;
+      });
+    });
+  });
+</script>
