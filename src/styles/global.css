@@ -1,43 +1,13 @@
 /* Quire — Direction B「Precision Systems」設計系統
-   保留品牌墨/紙/朱紅基因，以 1px 細線網格、高對比深炭黑預設與手動雙主題重構。 */
+   保留品牌墨/紙/朱紅基因，以 1px 細線網格、暖紙預設與手動雙主題重構。 */
 
 :root,
-html[data-theme="dark"] {
+html[data-theme="light"] {
   --ink: #111111;
   --paper: #FAF8F4;
   --vermilion: #C43120;
   --charcoal: #181A1E;
 
-  --bg: #14161A;
-  --bg-elevated: #1B1E24;
-  --panel: #1E2128;
-  --panel-hover: #252932;
-  --fg: #EDEAE3;
-  --muted: #9C9991;
-  --rule: rgba(237, 234, 227, 0.13);
-  --rule-strong: rgba(237, 234, 227, 0.26);
-  --accent-text: #E4574A;
-  --accent-bg: rgba(228, 87, 74, 0.12);
-  --status-live: #40C057;
-  --status-live-bg: rgba(64, 192, 87, 0.11);
-  --status-doing: #E4574A;
-  --status-doing-bg: rgba(228, 87, 74, 0.12);
-  --header-bg: rgba(20, 22, 26, 0.88);
-  --code-bg: rgba(237, 234, 227, 0.08);
-  --btn-bg: #EDEAE3;
-  --btn-fg: #14161A;
-  --btn-bg-hover: #FFFFFF;
-
-  --font-serif: "Source Serif 4", "Noto Serif TC", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --measure: 66ch;
-  --container: 74rem;
-  color-scheme: dark;
-}
-
-html[data-theme="light"] {
   --bg: #FAF8F4;
   --bg-elevated: #FFFFFF;
   --panel: #F2EFE8;
@@ -57,7 +27,37 @@ html[data-theme="light"] {
   --btn-bg: #111111;
   --btn-fg: #FAF8F4;
   --btn-bg-hover: #2A2A2A;
+
+  --font-serif: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --measure: 66ch;
+  --container: 74rem;
   color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #14161A;
+  --bg-elevated: #1B1E24;
+  --panel: #1E2128;
+  --panel-hover: #252932;
+  --fg: #EDEAE3;
+  --muted: #9C9991;
+  --rule: rgba(237, 234, 227, 0.13);
+  --rule-strong: rgba(237, 234, 227, 0.26);
+  --accent-text: #E4574A;
+  --accent-bg: rgba(228, 87, 74, 0.12);
+  --status-live: #40C057;
+  --status-live-bg: rgba(64, 192, 87, 0.11);
+  --status-doing: #E4574A;
+  --status-doing-bg: rgba(228, 87, 74, 0.12);
+  --header-bg: rgba(20, 22, 26, 0.88);
+  --code-bg: rgba(237, 234, 227, 0.08);
+  --btn-bg: #EDEAE3;
+  --btn-fg: #14161A;
+  --btn-bg-hover: #FFFFFF;
+  color-scheme: dark;
 }
 
 *,
@@ -345,12 +345,12 @@ code {
   background: var(--panel-hover);
 }
 
-html[data-theme="dark"] .theme-toggle .ico-moon,
-html:not([data-theme]) .theme-toggle .ico-moon {
+html[data-theme="dark"] .theme-toggle .ico-moon {
   display: none;
 }
 
-html[data-theme="light"] .theme-toggle .ico-sun {
+html[data-theme="light"] .theme-toggle .ico-sun,
+html:not([data-theme]) .theme-toggle .ico-sun {
   display: none;
 }
 
