@@ -414,6 +414,35 @@ html.js body.nav-open .site-scrim {
 @media (max-width: 860px) {
   html.js .site-menu-btn { display: inline-flex; }
 
+  /* 抽屜是 position: fixed，而 .site-header 的 backdrop-filter 會建立包含區塊，
+     把 fixed 抽屜的高度夾成標頭高度（約 109px）→ 選單連結溢出框外。
+     手機版關掉標頭模糊（改實色維持可讀性），讓抽屜重新以視窗為基準鋪滿全高。 */
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-elevated);
+  }
+
+  /* 標頭列浮在 scrim（z:40）與抽屉面板（z:50）之上：
+     抽屉 padding-top 76.8px 正好留空給標頭列 → 開抽屉時 logo 與 ✕ 钮保持可見可點，
+     面板從標頭列底下鋪到螢幕底。開抽屉時標頭底色透明，不壓住左側遮罩。 */
+  .site-header .wrap {
+    position: relative;
+    z-index: 55;
+  }
+
+  html.js body.nav-open .site-header {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+
+  /* ☰／✕ 钮与抽屉面板同为 .wrap 的子元素，钮必须 own position+z-index 才能压过
+     面板（nav z:50）；抽屉 padding-top 76.8px 正好把钮的位置留空。 */
+  html.js .site-menu-btn {
+    position: relative;
+    z-index: 60;
+  }
+
   html.js .site-nav {
     position: fixed;
     top: 0;

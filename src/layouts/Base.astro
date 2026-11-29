@@ -85,8 +85,11 @@ const nav = [
     <a class="skip-link" href="#main">{t(lang, 'skip.toContent')}</a>
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script>import '../scripts/nav.ts';</script>
-    <div class="site-scrim" aria-hidden="true"></div>
     <header class="site-header">
+      <!-- scrim 必須在 header 內：header 是 sticky+z-index 的 stacking context，
+           若 scrim 留在 body 層（z:40 > header 35）會畫在整個 header（含 z:50 抽屉）之上，
+           手機開抽屉時所有選單連結都被遮罩擋住點不动。 -->
+      <div class="site-scrim" aria-hidden="true"></div>
       <div class="wrap">
         <a class="brandlink" href={localizedPath('/', lang)} aria-label={t(lang, 'nav.brandHome')}>
           <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
