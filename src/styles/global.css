@@ -68,6 +68,7 @@ html[data-theme="dark"] {
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip; /* 保險絲：任何 1px 級橫向溢出都不該變成橫滾＋右白帶（含 off-canvas drawer） */
   background: var(--bg);
 }
 
