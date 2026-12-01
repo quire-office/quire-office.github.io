@@ -63,6 +63,7 @@ const RELEASED = [
   '0.1.0-beta.17',
   '0.1.0-beta.18',
   '0.1.0-beta.19',
+  '0.1.0-beta.20',
 ];
 const ALLOWED_VERSIONS = new Set(RELEASED);
 

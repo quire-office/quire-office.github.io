@@ -1,14 +1,14 @@
 {
   "$schema": "playground 頁面 WASM 引擎資產清單（進 git 的唯一信任來源）",
-  "version": "0.1.0-beta.19",
+  "version": "0.1.0-beta.20",
   "release_url_template": "https://github.com/quire-office/quire/releases/download/v{version}/{file}",
   "local_fallback_dir": "/home/jerry/projects/quire/shells/web/pkg/",
   "target_dir": "public/playground/",
   "assets": [
     {
       "file": "quire_web_bg.wasm",
-      "sha256": "1ac1296e114b88a5348ad9ef6592d0ac3c6ac32c0eaacc97b1474975ad4afa00",
-      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物。v0.1.0-beta.19：段落縮排＋頁面尺寸外部包收線——無損 <w:ind> 未動屬性保留（w:firstLineChars／w:start／w:end）、空補丁誠實拒絕、ECMA-376 hanging 優先、caret 縮排尺納入 ParaGrid 三端同尺（修「縮排後點字游標錯位」）；紅燈卷＋互逆卷雙臂入庫；已知未修邊界：縮排後斷行寬度未縮；raw 3,247,695 bytes（digest 取自引擎倉 GitHub release 資產，與編輯器外殼倉 engine.assets.json 同值）。"
+      "sha256": "414fbe6ee84bc014f2cdad654d3a6d0e07112e7c11f09156de3dea9aa2dc4c5b",
+      "note": "Rust 排版核心 + shells/web 介接層之 wasm-bindgen 產物。v0.1.0-beta.20：PPTX P0–P2 深審修復整包——DoS 防護（ZIP 炸彈／叢集深度上限）、假成功封堵（空封裝／0 物件誠實拒絕）、OPC rels 正規化、實體保留、主題色／樣式引用、圖表結構細分；workspace 155 套件全綠。前版（beta.19）：段落縮排無損 <w:ind> 未動屬性保留、空補丁誠實拒絕、ECMA-376 hanging 優先、caret 三端同尺。raw 3,252,602 bytes（digest 取自引擎倉 GitHub release 資產，與編輯器外殼倉 engine.assets.json 同值）。"
     },
     {
       "file": "quire_web.js",

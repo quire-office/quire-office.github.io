@@ -11,7 +11,7 @@ const overview = [
   { id: 'rm-xlsx', name: 'XLSX', status: 'doing', label: t(lang, 'roadmap.status.doing') },
   { id: 'rm-odf', name: 'ODF / ODT', status: 'doing', label: t(lang, 'roadmap.status.doing') },
   { id: 'rm-doc', name: 'Legacy DOC', status: 'planned', label: t(lang, 'roadmap.status.planned') },
-  { id: 'rm-pptx', name: 'PPTX', status: 'planned', label: t(lang, 'roadmap.status.planned') },
+  { id: 'rm-pptx', name: 'PPTX', status: 'doing', label: t(lang, 'roadmap.status.doing') },
 ];
 ---
 <Base
@@ -165,10 +165,10 @@ const overview = [
         </article>
       </li>
 
-      <li class="tl-item tl-planned" id="rm-pptx" data-status="planned" data-reveal>
+      <li class="tl-item tl-doing" id="rm-pptx" data-status="doing" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
-          <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">PPTX</span></p>
+          <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.doing')}</span><span class="tl-phase">PPTX</span></p>
           <h2>PPTX</h2>
           <ul class="tl-list">
             <li>{t(lang, 'roadmap.pptx.l1')}</li>
