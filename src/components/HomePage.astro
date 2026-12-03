@@ -322,12 +322,44 @@ const here = (p: string) => localizedPath(p, lang);
     </div>
   </section>
 
-  <!-- ══ § 05: Availability ══ -->
+  <!-- ══ § 05: Editor Shell Facts ══ -->
+  <section class="sec-block sec-alt" aria-labelledby="editor-facts-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="editor-facts-h"><span class="sec-no" aria-hidden="true">§ 05</span>{t(lang, 'home.editor.facts.h2')}</h2>
+          <p class="sec-sub">{t(lang, 'home.editor.facts.sub')}</p>
+        </div>
+        <a class="sec-link" href="https://editor.quireoffice.dev/word.html">{t(lang, 'home.cta.editor')} →</a>
+      </div>
+
+      <div class="rows">
+        <div class="row" data-reveal>
+          <div class="k">{t(lang, 'home.editor.facts.market.k')}</div>
+          <p>{t(lang, 'home.editor.facts.market.p')}</p>
+        </div>
+        <div class="row" data-reveal>
+          <div class="k">{t(lang, 'home.editor.facts.embed.k')}</div>
+          <p>{t(lang, 'home.editor.facts.embed.p')}</p>
+        </div>
+        <div class="row" data-reveal>
+          <div class="k">{t(lang, 'home.editor.facts.mobile.k')}</div>
+          <p>{t(lang, 'home.editor.facts.mobile.p')}</p>
+        </div>
+        <div class="row" data-reveal>
+          <div class="k">{t(lang, 'home.editor.facts.thumb.k')}</div>
+          <p>{t(lang, 'home.editor.facts.thumb.p')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ § 06: Availability ══ -->
   <section class="sec-block" aria-labelledby="waitlist-h">
     <div class="wrap">
       <div class="today-card" data-reveal>
         <div>
-          <h2 id="waitlist-h"><span class="sec-no" aria-hidden="true">§ 05</span>{t(lang, 'home.today.h2')}</h2>
+          <h2 id="waitlist-h"><span class="sec-no" aria-hidden="true">§ 06</span>{t(lang, 'home.today.h2')}</h2>
           <p set:html={t(lang, 'home.today.p')} />
         </div>
         <div class="today-actions">

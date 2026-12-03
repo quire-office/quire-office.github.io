@@ -63,7 +63,7 @@ const overview = [
           <details class="tl-records">
             <summary class="tl-records-summary">
               <span>{t(lang, 'roadmap.records.doneLabel')}</span>
-              <span class="tl-records-count">{t(lang, 'roadmap.records.toggle').replace('{n}', '15')}</span>
+              <span class="tl-records-count">{t(lang, 'roadmap.records.toggle').replace('{n}', '17')}</span>
             </summary>
             <ul class="tl-record-list">
               <li><a href="https://github.com/quire-office/quire/commit/dbc63c9"><span class="tl-hash">dbc63c9</span>{t(lang, 'roadmap.docx.r1')}</a></li>
@@ -177,10 +177,10 @@ const overview = [
         </article>
       </li>
 
-      <li class="tl-item tl-planned" id="rm-products" data-status="planned" data-reveal>
+      <li class="tl-item tl-doing" id="rm-products" data-status="doing" data-reveal>
         <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
         <article class="tl-card">
-          <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.planned')}</span><span class="tl-phase">{t(lang, 'roadmap.phase.products')}</span></p>
+          <p class="tl-meta"><span class="tl-status">{t(lang, 'roadmap.status.doing')}</span><span class="tl-phase">{t(lang, 'roadmap.phase.products')}</span></p>
           <h2>{t(lang, 'roadmap.products.h2')}</h2>
           <ul class="tl-list">
             <li set:html={t(lang, 'roadmap.products.l1')} />
